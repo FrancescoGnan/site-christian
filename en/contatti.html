@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<!-- ============================================================
+     Questo sito è stato realizzato da Francesco Gnan
+     mail: francesco.gnan10@gmail.com
+     data: 6 luglio 2026
+     ============================================================ -->
+
+<!-- [FILE CREATO NELLA LEZIONE 6] Versione inglese di ../it/contatti.html -->
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Christian, Luthier & Designer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>Christian</h1>
+    <p>Luthier & industrial product designer</p>
+
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="chitarre.html">Guitars</a>
+      <a href="design.html">Design</a>
+      <a href="about.html">About</a>
+      <a href="contatti.html" class="active">Contact</a>
+      <a class="lingua" href="../it/contatti.html">IT</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Contact</h2>
+    <p>
+      For available instruments, custom commissions or collaborations:
+    </p>
+    <p>
+      <a href="mailto:christian_tracchi@yahoo.it">christian_tracchi@yahoo.it</a><br>
+      +39 346 587 5483
+    </p>
+    <p>Workshop: Via Esempio 1, Milan — by appointment.</p>
+
+    <!-- [LEZIONE 7] Form di contatto via Formspree.
+         Stesso ID del form italiano: i messaggi arrivano nella
+         stessa casella. Sostituire IL_TUO_ID dopo la registrazione. -->
+    <h2>Write to me</h2>
+    <form action="https://formspree.io/f/xwvdzpyd" method="POST">
+
+      <label for="nome">Name</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="messaggio">Message</label>
+      <textarea id="messaggio" name="messaggio" rows="6" required></textarea>
+
+      <button class="bottone" type="submit">Send</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2026 Christian — christian_tracchi@yahoo.it</p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+# [LEZIONE 8] .gitignore — dice a Git quali file NON tracciare.
+# Un file per riga, i commenti iniziano con #.
+
+# File di sistema di macOS (inutili, non vanno nel repository)
+.DS_Store
+
+# Artefatti temporanei di editor e strumenti
+*.swp
+.fuse_hidden*

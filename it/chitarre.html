@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<!-- ============================================================
+     Questo sito è stato realizzato da Francesco Gnan
+     mail: francesco.gnan10@gmail.com
+     data: 6 luglio 2026
+     ============================================================ -->
+
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Ogni pagina ha il SUO title: appare su Google come titolo del risultato -->
+  <title>Chitarre — Christian, Liutaio & Designer</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- [LEZIONE 5] Collega il JavaScript. defer = "scaricalo subito ma
+       eseguilo solo a pagina caricata", così gli elementi esistono già. -->
+  <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+  <!-- Header copiato da index.html. Unica differenza: class="active"
+       sul link di QUESTA pagina, per evidenziarla nel menu. -->
+  <header>
+    <h1>Christian</h1>
+    <p>Liutaio & designer di prodotto industriale</p>
+    <!-- [LEZIONE 5] Bottone del menu mobile: visibile solo su schermi
+         stretti (vedi media query nel CSS). ☰ è il carattere "hamburger". -->
+    <button class="menu-toggle" aria-label="Apri il menu">☰</button>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="chitarre.html" class="active">Chitarre</a>
+      <a href="design.html">Design</a>
+      <a href="about.html">Chi sono</a>
+      <a href="contatti.html">Contatti</a>
+      <!-- [LEZIONE 6] Selettore lingua: porta alla STESSA pagina in inglese.
+           .. = "sali di una cartella" -->
+      <a class="lingua" href="../en/chitarre.html">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Chitarre</h2>
+    <p>
+      Ogni chitarra nasce da una scelta: il legno, la tradizione costruttiva,
+      il suono che si cerca. Qui i pezzi disponibili e quelli già affidati
+      alle mani di chi li suona.
+    </p>
+    <!-- [AGGIUNTO NELLA LEZIONE 4]
+         La galleria: un contenitore con class="galleria" (griglia CSS)
+         e dentro una scheda <a> per ogni pezzo. Tutta la card è cliccabile. -->
+    <div class="galleria">
+
+      <a class="scheda" href="chitarra-01.html">
+        <img src="https://picsum.photos/seed/ch1/600/450" alt="Chitarra classica, abete e palissandro">
+        <h3>Classica n. 1</h3>
+        <p class="prezzo">Abete rosso e palissandro — € 3.800</p>
+      </a>
+
+      <!-- Le altre schede per ora puntano alla stessa pagina dettaglio:
+           quando ci saranno i pezzi veri, ogni scheda avrà la sua. -->
+      <a class="scheda" href="chitarra-01.html">
+        <img src="https://picsum.photos/seed/ch2/600/450" alt="Chitarra classica, cedro e mogano">
+        <h3>Classica n. 2</h3>
+        <p class="prezzo">Cedro e mogano — € 3.500</p>
+      </a>
+
+      <a class="scheda" href="chitarra-01.html">
+        <img src="https://picsum.photos/seed/ch3/600/450" alt="Chitarra romantica in stile ottocentesco">
+        <h3>Romantica</h3>
+        <p class="prezzo venduto">Venduta</p>
+      </a>
+
+      <a class="scheda" href="chitarra-01.html">
+        <img src="https://picsum.photos/seed/ch4/600/450" alt="Chitarra barocca in stile giapponese">
+        <h3>Barocca</h3>
+        <p class="prezzo venduto">Palissandro Rio Brasiliano - € 5.800</p>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Christian — christian_tracchi@yahoo.it</p>
+  </footer>
+</body>
+
+</html>

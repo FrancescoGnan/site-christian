@@ -1,0 +1,328 @@
+/* ============================================================
+   Questo sito è stato realizzato da Francesco Gnan
+   mail: francesco.gnan10@gmail.com
+   data: 6 luglio 2026
+   ============================================================ */
+
+/* ============================================================
+   style.css — foglio di stile unico per tutto il sito
+   I commenti in CSS si scrivono così.
+
+   Storia del file:
+   - Sezioni 1–5 e 8: create nella LEZIONE 2
+   - Regola "nav a.active": aggiunta nella LEZIONE 3
+   - Sezioni 6 e 7 (galleria e dettaglio): aggiunte nella LEZIONE 4
+   ============================================================ */
+
+/* ---- 1. VARIABILI ----
+   :root = l'intera pagina. Le "custom properties" (--nome) sono
+   variabili: definisci i colori una volta sola e li riusi ovunque.
+   Per cambiare palette al sito basterà toccare queste righe. */
+:root {
+  --colore-testo: #2b2b2b;      /* quasi nero, più morbido del nero puro */
+  --colore-fondo: #faf8f5;      /* bianco caldo, richiama carta e legno */
+  --colore-accento: #8b5e34;    /* marrone legno, per link e dettagli */
+  --colore-grigio: #767676;     /* testi secondari */
+  --larghezza-max: 900px;       /* larghezza massima del contenuto */
+}
+
+/* ---- 2. RESET ----
+   Ogni browser applica margini e stili di default leggermente diversi.
+   Azzerarli dà una base identica ovunque.
+   * = selettore universale, "tutti gli elementi". */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding e bordi inclusi nella larghezza:
+                             rende i conti del layout prevedibili */
+}
+
+/* ---- 3. TIPOGRAFIA DI BASE ---- */
+body {
+  font-family: Georgia, 'Times New Roman', serif; /* elenco di riserve:
+                          il browser usa il primo font che trova */
+  font-size: 1.1rem;      /* rem = multiplo della dimensione base del
+                             browser (di solito 16px). Meglio dei px:
+                             rispetta le preferenze dell'utente */
+  line-height: 1.7;       /* interlinea: respiro tra le righe */
+  color: var(--colore-testo);          /* var() legge una variabile */
+  background-color: var(--colore-fondo);
+}
+
+/* I titoli: eleganti, non urlati */
+h1, h2, h3 {
+  font-weight: normal;    /* niente grassetto: eleganza da liuteria */
+  line-height: 1.2;
+}
+
+h1 { font-size: 2rem; letter-spacing: 0.05em; }  /* spaziatura tra lettere */
+h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; } /* margin: sopra | lati | sotto */
+
+p { margin-bottom: 1rem; }
+
+/* I link: color legno, sottolineatura solo al passaggio del mouse.
+   :hover è una "pseudo-classe": si attiva col mouse sopra. */
+a {
+  color: var(--colore-accento);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ---- 4. HEADER E NAVIGAZIONE ---- */
+header {
+  text-align: center;
+  padding: 3rem 1rem 2rem;  /* tanto spazio = senso di calma */
+}
+
+/* "header p" = solo i paragrafi dentro l'header (il sottotitolo) */
+header p {
+  color: var(--colore-grigio);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+/* Il menu: link in fila, distanziati.
+   display:flex mette i figli uno accanto all'altro;
+   gap è lo spazio tra loro; justify-content li centra. */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;          /* su schermi stretti vanno a capo */
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+}
+
+nav a {
+  color: var(--colore-testo);
+  text-transform: uppercase;   /* MAIUSCOLO */
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+nav a:hover {
+  color: var(--colore-accento);
+  text-decoration: none;
+}
+
+/* [LEZIONE 6] Il selettore lingua: separato dalle altre voci
+   da una riga verticale, in grigio per non rubare l'occhio. */
+nav a.lingua {
+  color: var(--colore-grigio);
+  border-left: 1px solid #ddd;
+  padding-left: 2rem;
+}
+
+/* [LEZIONE 3] La pagina corrente nel menu. Il punto davanti = "classe":
+   si applica solo agli elementi con class="active" nell'HTML. */
+nav a.active {
+  color: var(--colore-accento);
+  border-bottom: 1px solid var(--colore-accento);
+}
+
+/* ---- 5. CONTENUTO PRINCIPALE ----
+   margin: 0 auto = margini laterali automatici e uguali → centrato.
+   Limitare la larghezza rende il testo leggibile (righe troppo
+   lunghe stancano l'occhio). */
+main {
+  max-width: var(--larghezza-max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Le immagini non devono mai sbordare dal contenitore.
+   max-width:100% le fa restringere sugli schermi piccoli. */
+main img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 2rem auto;
+}
+
+/* ---- 6. GALLERIA E SCHEDE PRODOTTO ---- [LEZIONE 4] */
+
+/* La griglia. auto-fit + minmax = "tante colonne quante ne stanno,
+   larghe almeno 250px". Si adatta da sola a ogni schermo:
+   è questo il design responsive. */
+.galleria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+/* La singola scheda è un link <a> che contiene immagine e testi:
+   tutta la card è cliccabile. Qui annulliamo lo stile dei link. */
+.scheda {
+  color: var(--colore-testo);
+  text-decoration: none;
+}
+.scheda:hover { text-decoration: none; }
+
+/* aspect-ratio impone la proporzione del riquadro;
+   object-fit: cover ritaglia la foto per riempirlo senza deformarla.
+   Così foto di formati diversi producono una griglia ordinata. */
+.scheda img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0 0 0.8rem;
+  display: block;
+}
+
+/* Leggero zoom della foto al passaggio del mouse.
+   transition rende il cambiamento graduale invece che istantaneo. */
+.scheda img { transition: opacity 0.3s; }
+.scheda:hover img { opacity: 0.85; }
+
+.scheda h3 { font-size: 1.1rem; }
+
+.scheda .prezzo {
+  color: var(--colore-grigio);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Pezzi non più disponibili */
+.venduto { color: var(--colore-accento); font-style: italic; }
+
+/* ---- 7. PAGINA DETTAGLIO ---- [LEZIONE 4] */
+
+/* Elenco specifiche tecniche senza pallini */
+.specifiche {
+  list-style: none;      /* toglie i pallini dell'elenco */
+  border-top: 1px solid #ddd;
+  margin: 2rem 0;
+}
+.specifiche li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Il pulsante di contatto. È un normale link <a> vestito da bottone:
+   display:inline-block gli permette di avere padding come un blocco. */
+.bottone {
+  display: inline-block;
+  border: 1px solid var(--colore-accento);
+  padding: 0.8rem 2rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  transition: background-color 0.3s, color 0.3s;
+}
+.bottone:hover {
+  background-color: var(--colore-accento);
+  color: var(--colore-fondo);
+  text-decoration: none;
+}
+
+/* ---- 8. FOOTER ---- */
+footer {
+  text-align: center;
+  padding: 3rem 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid #ddd;
+  color: var(--colore-grigio);
+  font-size: 0.9rem;
+}
+
+/* ---- 9. MENU MOBILE ---- [LEZIONE 5] */
+
+/* Il bottone ☰. I <button> hanno stili di default (sfondo grigio,
+   bordi) che qui azzeriamo. display:none = nascosto su desktop. */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid #ddd;
+  font-size: 1.3rem;
+  padding: 0.4rem 1rem;
+  margin: 0 auto 1rem;
+  cursor: pointer;
+  color: var(--colore-testo);
+}
+
+/* MEDIA QUERY: le regole qui dentro valgono SOLO quando lo schermo
+   è più stretto di 600px. È il secondo pilastro del responsive,
+   insieme alla griglia auto-adattante della galleria. */
+@media (max-width: 600px) {
+  .menu-toggle { display: block; }    /* il bottone appare... */
+
+  nav {
+    display: none;                    /* ...e il menu si nasconde */
+    flex-direction: column;           /* voci in colonna, non in fila */
+    gap: 1rem;
+  }
+
+  /* Quando il JavaScript aggiunge la classe "aperto", il menu
+     ricompare. JS cambia la classe, il CSS fa il resto. */
+  nav.aperto { display: flex; }
+
+  /* [LEZIONE 6] In colonna la riga verticale del selettore
+     lingua non serve */
+  nav a.lingua { border-left: none; padding-left: 0; }
+}
+
+/* ---- 10b. FORM DI CONTATTO ---- [LEZIONE 7] */
+
+form { max-width: 550px; }   /* i campi larghi quanto lo schermo sono scomodi */
+
+form label {
+  display: block;            /* etichetta su riga propria */
+  margin: 1.3rem 0 0.3rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--colore-grigio);
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  font: inherit;      /* i campi NON ereditano il font della pagina
+                         di default: qui glielo imponiamo */
+  color: inherit;
+}
+
+/* :focus = quando il campo è selezionato e ci si può scrivere.
+   outline:none toglie il bordo di default del browser, il nostro
+   border color legno lo sostituisce. */
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--colore-accento);
+}
+
+/* Il bottone Invia riusa .bottone, ma i <button> hanno sfondo
+   grigio di default e il cursore normale: li sistemiamo. */
+form .bottone {
+  margin-top: 1.5rem;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---- 10. LIGHTBOX ---- [LEZIONE 5] */
+
+/* L'overlay creato dal JavaScript. position:fixed = ancorato alla
+   finestra (non scorre con la pagina); inset:0 = distanza zero da
+   tutti e quattro i bordi, quindi copre tutto lo schermo. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);  /* nero, 85% di opacità */
+  display: none;                     /* invisibile finché serve */
+  justify-content: center;           /* foto centrata (flexbox) */
+  align-items: center;
+  cursor: zoom-out;
+  z-index: 10;                       /* sopra ogni altro elemento */
+}
+
+/* La classe che il JS aggiunge/toglie al clic */
+.lightbox.visibile { display: flex; }
+
+.lightbox img {
+  max-width: 92%;
+  max-height: 92vh;   /* vh = percentuale dell'altezza della finestra */
+}
