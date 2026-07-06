@@ -202,6 +202,12 @@ Perché l'hosting statico è gratuito o quasi? Perché servire file senza esegui
 
 Nella cartella del sito: `git init`, `git add .`, `git commit -m "Prima versione del sito"`. Su github.com: nuovo repository "sito-christian", poi `git remote add origin URL`, `git branch -M main`, `git push -u origin main`. Su netlify.com: Add new site → Import an existing project → GitHub → sito-christian (build command vuoto, publish directory la radice). Ogni aggiornamento futuro: add, commit, push.
 
+### Traguardo: il sito è online (6 luglio 2026)
+
+Percorso completato: repository su GitHub (github.com/FrancescoGnan/site-christian), pubblicazione automatica su Netlify, sito raggiungibile su https://christian-tracchi.netlify.app. Il ciclo di aggiornamento è: modifica → `git add .` → `git commit -m "messaggio"` → `git push` → il sito si aggiorna da solo in circa trenta secondi.
+
+Aggiornamenti di contenuto già fatti: bio ufficiale nella pagina Chi sono (in italiano e in inglese), email vera ovunque, nome completo "Christian Tracchi" in intestazioni, titoli e footer di tutte le pagine.
+
 ### Cose rimaste da fare
 
-Sostituire l'ID Formspree segnaposto (IL_TUO_ID) nelle due pagine contatti; inserire indirizzo e telefono veri del laboratorio; sostituire testi e foto segnaposto con i materiali di Christian; comprare il dominio quando il sito è maturo.
+Attivare il form: registrarsi su formspree.io con christian_tracchi@yahoo.it e sostituire IL_TUO_ID nelle due pagine contatti. Inserire indirizzo e telefono veri del laboratorio. Sostituire le foto segnaposto e i pezzi di esempio con i lavori veri (cartella img/, JPEG compressi). Quando il sito è maturo: comprare il dominio e collegarlo a Netlify. Miglioramenti futuri possibili: meta description e favicon (SEO di base), pagine dettaglio individuali per ogni pezzo, eventuale migrazione a un generatore statico se la manutenzione doppia lingua diventa pesante.
