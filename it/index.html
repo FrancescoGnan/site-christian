@@ -24,13 +24,13 @@
   <title>Christian Tracchi — Liutaio & Designer</title>
   <!-- ↑ Il testo che appare nella linguetta del browser e su Google. -->
 
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=11">
   <!-- ↑ Collega il foglio di stile. href è il percorso RELATIVO a questo
        file: "nella cartella css, il file style.css". -->
 
   <!-- [LEZIONE 5] Collega il JavaScript. defer = "scaricalo subito ma
        eseguilo solo a pagina caricata", così gli elementi esistono già. -->
-  <script src="../js/script.js" defer></script>
+  <script src="../js/script.js?v=11" defer></script>
 </head>
 
 <body>
@@ -65,22 +65,61 @@
   <main>
     <!-- main = contenuto principale, diverso in ogni pagina. -->
 
-    <h2>Strumenti costruiti a mano, oggetti pensati per durare</h2>
+    <!-- [LEZIONE 10] IL CAROSELLO — la vetrina del sito.
+         Le slide (link cliccabili) stanno una accanto all'altra nel
+         "binario" (.carosello-track); il contenitore mostra solo una
+         finestra (overflow: hidden nel CSS) e il JavaScript fa
+         scorrere il binario. I puntini di navigazione li crea il JS. -->
+    <div class="carosello">
+      <div class="carosello-track">
 
+        <a class="slide" href="chitarre.html">
+          <img src="https://picsum.photos/seed/ch1/1200/675" alt="Chitarra classica, abete e palissandro">
+          <p class="didascalia">Classica n. 1 — Chitarre</p>
+        </a>
+
+        <a class="slide" href="design.html">
+          <img src="https://picsum.photos/seed/d1/1200/675" alt="Lampada da tavolo in legno curvato">
+          <p class="didascalia">Lampada Volta — Design</p>
+        </a>
+
+        <a class="slide" href="chitarre.html">
+          <img src="https://picsum.photos/seed/ch2/1200/675" alt="Chitarra classica, cedro e mogano">
+          <p class="didascalia">Classica n. 2 — Chitarre</p>
+        </a>
+
+        <a class="slide" href="design.html">
+          <img src="https://picsum.photos/seed/d2/1200/675" alt="Sgabello impilabile in multistrato">
+          <p class="didascalia">Sgabello Truciolo — Design</p>
+        </a>
+
+        <a class="slide" href="chitarre.html">
+          <img src="https://picsum.photos/seed/ch4/1200/675" alt="Chitarra barocca">
+          <p class="didascalia">Barocca — Chitarre</p>
+        </a>
+
+        <a class="slide" href="design.html">
+          <img src="https://picsum.photos/seed/d3/1200/675" alt="Portariviste in acero massello">
+          <p class="didascalia">Portariviste Piega — Design</p>
+        </a>
+
+      </div>
+      <!-- Contenitore vuoto: i puntini li genera script.js,
+           uno per ogni slide trovata. -->
+      <div class="carosello-punti"></div>
+    </div>
+
+    <!-- [LEZIONE 10] Riassunto della biografia -->
+    <h2>Christian, in breve</h2>
     <p>
-      Costruisco chitarre classiche seguendo la tradizione liutaia,
-      e progetto oggetti dove il legno incontra il design industriale.
+      Christian Tracchi, classe 2000, si forma alla Civica Scuola di
+      Liuteria di Milano e affina il mestiere in due anni di bottega
+      da Andrea Stanzione, dedicandosi alla chitarra classica. Oggi
+      studia Design del Prodotto Industriale al Politecnico di Milano,
+      cercando la sintesi tra il pezzo unico dell'artigiano e l'oggetto
+      pensato per la produzione.
     </p>
-
-    <!-- Immagine segnaposto: la sostituiremo con una foto vera.
-         alt = descrizione per chi non vede l'immagine (accessibilità + Google). -->
-    <img src="https://picsum.photos/800/500" alt="Chitarra in costruzione sul banco di lavoro">
-
-    <h2>Il percorso</h2>
-    <p>
-      Formazione presso la Civica Scuola di Liuteria, apprendistato in
-      bottega, oggi studente di design del prodotto industriale.
-    </p>
+    <p><a href="about.html">Leggi la biografia completa →</a></p>
   </main>
 
   <footer>

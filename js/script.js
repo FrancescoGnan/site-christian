@@ -64,3 +64,72 @@ document.addEventListener('keydown', (evento) => {
     lightbox.classList.remove('visibile');
   }
 });
+
+
+/* ---- 3. CAROSELLO ---- [LEZIONE 10, riscritto nella 10c] */
+
+// LEZIONE IMPARATA A CARO PREZZO: la prima versione dichiarava le
+// funzioni dentro un blocco "if (carosello) { ... }". Le funzioni
+// dichiarate dentro i blocchi hanno semantiche storicamente ambigue
+// (retaggio "Annex B" delle specifiche): su Safari perdevano il
+// collegamento con le variabili del blocco → ReferenceError.
+// Regola d'oro: le funzioni si definiscono dentro altre FUNZIONI,
+// mai dentro gli if. Il guardiano diventa un "return anticipato".
+function avviaCarosello() {
+  const carosello = document.querySelector('.carosello');
+  if (!carosello) return;   // pagine senza carosello: si esce subito
+
+  const binario = carosello.querySelector('.carosello-track');
+  const slides = binario.children;        // le slide, in ordine
+  const contenitorePunti = carosello.querySelector('.carosello-punti');
+  let corrente = 0;                       // indice della slide visibile
+
+  // Sposta il binario alla slide i.
+  // L'operatore % (modulo, resto della divisione) fa "girare in
+  // tondo" l'indice: dopo l'ultima slide si torna alla prima.
+  function vaiA(i) {
+    corrente = (i + slides.length) % slides.length;
+    // Template literal: la stringa con `...${...}` incorpora valori.
+    binario.style.transform = `translateX(-${corrente * 100}%)`;
+    // aggiorna il puntino attivo
+    contenitorePunti.querySelectorAll('.punto').forEach((punto, j) => {
+      punto.classList.toggle('attivo', j === corrente);
+    });
+  }
+
+  // Crea un puntino cliccabile per ogni slide
+  for (let i = 0; i < slides.length; i++) {
+    const punto = document.createElement('button');
+    punto.className = 'punto' + (i === 0 ? ' attivo' : '');
+    punto.setAttribute('aria-label', 'Vai alla foto ' + (i + 1));
+    punto.addEventListener('click', () => vaiA(i));
+    contenitorePunti.appendChild(punto);
+  }
+
+  // [LEZIONE 10b] Le frecce laterali per lo scorrimento manuale.
+  // Anche loro create dal JS: l'HTML resta pulito e identico
+  // nelle due lingue. La funzione evita di scrivere tutto due volte.
+  function creaFreccia(classe, etichetta, direzione) {
+    const freccia = document.createElement('button');
+    freccia.className = 'freccia ' + classe;
+    freccia.innerHTML = etichetta;
+    freccia.setAttribute('aria-label',
+      direzione > 0 ? 'Foto successiva' : 'Foto precedente');
+    freccia.addEventListener('click', () => vaiA(corrente + direzione));
+    carosello.appendChild(freccia);
+  }
+  creaFreccia('freccia-sx', '&#8249;', -1);   // ‹
+  creaFreccia('freccia-dx', '&#8250;', +1);   // ›
+
+  // Scorrimento automatico: setInterval esegue la funzione
+  // ogni 4000 millisecondi.
+  const avvia = () => setInterval(() => vaiA(corrente + 1), 4000);
+  let timer = avvia();
+
+  // Cortesia: in pausa finché il mouse è sopra (l'utente sta
+  // guardando o sta per cliccare), riparte quando esce.
+  carosello.addEventListener('mouseenter', () => clearInterval(timer));
+  carosello.addEventListener('mouseleave', () => { timer = avvia(); });
+}
+
+avviaCarosello();

@@ -139,6 +139,96 @@ main img {
   margin: 2rem auto;
 }
 
+/* ---- 5b. CAROSELLO ---- [LEZIONE 10] */
+
+/* Il contenitore: una "finestra" che mostra una slide alla volta.
+   overflow: hidden nasconde tutto ciò che sborda.
+   position: relative fa da riferimento alle frecce assolute. */
+.carosello {
+  overflow: hidden;
+  position: relative;
+  margin: 1rem 0 2.5rem;
+}
+
+/* Il binario: le slide in fila (flex). Quando il JS gli applica
+   transform: translateX(-100%), scorre di una slide; la transition
+   rende lo scorrimento fluido invece che a scatti. */
+.carosello-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+/* Ogni slide occupa il 100% della finestra (min-width impedisce a
+   flex di comprimerle). position: relative ancora la didascalia. */
+.slide {
+  min-width: 100%;
+  position: relative;
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  margin: 0;          /* annulla il margine di "main img" */
+}
+
+/* La didascalia: ancorata in basso sopra la foto, su velo scuro */
+.didascalia {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.6rem 1.2rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+/* I puntini di navigazione (creati dal JavaScript) */
+.carosello-punti {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 0 0;
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;     /* quadrato + angoli al 50% = cerchio */
+  border: 1px solid var(--colore-accento);
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.punto.attivo { background: var(--colore-accento); }
+
+/* Le frecce laterali (create dal JavaScript): semitrasparenti,
+   centrate verticalmente sulla foto. calc() fa i conti tra unità
+   diverse: 50% dell'altezza meno lo spazio dei puntini. */
+.freccia {
+  position: absolute;
+  top: calc(50% - 1.4rem);
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.35);   /* nero al 35%: semitrasparente */
+  color: #fff;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.freccia:hover { background: rgba(0, 0, 0, 0.65); }
+
+.freccia-sx { left: 0; }
+.freccia-dx { right: 0; }
+
 /* ---- 6. GALLERIA E SCHEDE PRODOTTO ---- [LEZIONE 4] */
 
 /* La griglia. auto-fit + minmax = "tante colonne quante ne stanno,

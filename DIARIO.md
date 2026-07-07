@@ -208,6 +208,50 @@ Percorso completato: repository su GitHub (github.com/FrancescoGnan/site-christi
 
 Aggiornamenti di contenuto già fatti: bio ufficiale nella pagina Chi sono (in italiano e in inglese), email vera ovunque, nome completo "Christian Tracchi" in intestazioni, titoli e footer di tutte le pagine.
 
+Form di contatto attivato su Formspree e funzionante (6 luglio 2026). Il percorso di costruzione si ferma qui in attesa dei materiali di Christian.
+
+---
+
+## Lezione 9 — Tipografia: Helvetica e Georgia (provata e annullata)
+
+*Nota: questa modifica è stata provata e poi annullata — la versione tutta-serif originale è rimasta quella ufficiale. La teoria resta valida e documentata qui sotto. Con Git, annullare modifiche non ancora committate si fa con `git restore <file>`; qui è bastato ripristinare le regole precedenti.*
+
+### La teoria
+
+Il CSS non incorpora i font: li chiede al sistema operativo di chi visita. Per questo `font-family` è sempre una lista di ripieghi (font stack): `'Helvetica Neue', Helvetica, Arial, sans-serif` userà Helvetica Neue sul Mac, Arial su Windows dove Helvetica non esiste, e in ultima istanza un sans-serif qualsiasi. Se serve un font identico ovunque, si usano i web font (es. Google Fonts), che il browser scarica insieme alla pagina — possibile evoluzione futura.
+
+`font-weight` accetta valori numerici da 100 a 900: 400 è il regular, 600 il semibold, 700 il bold. Il sistema deve però possedere fisicamente quel peso: l'Helvetica classica ha solo regular e bold, Helvetica Neue ha una gamma più ampia; se un peso manca, il browser ripiega sul più vicino (o lo "finge" ingrossando i tratti, con risultati mediocri).
+
+Il sistema tipografico scelto è un classico abbinamento sans + serif: Helvetica (bold per h1 e menu, semibold per sottotitolo, selettore lingua e h2/h3) per la struttura e la voce "design", Georgia — serif disegnata apposta per lo schermo — per il corpo testo, il calore e la leggibilità dei paragrafi lunghi. I due font sono ora variabili CSS (`--font-sans`, `--font-serif`): cambiare l'intera tipografia del sito significherà toccare due righe. Essendo tutto nel foglio di stile condiviso, la modifica si applica coerentemente a tutte le pagine in entrambe le lingue. Rimosso anche il corsivo dal sottotitolo: era un vezzo da serif, con l'Helvetica non ha senso.
+
+---
+
+## Lezione 10 — Il carosello in home e la bio in breve
+
+### La teoria
+
+Un carosello è un trucco di geometria più che di codice. Le slide stanno una accanto all'altra in un binario flex; il contenitore ha `overflow: hidden` e mostra solo una "finestra" larga una slide; il JavaScript sposta il binario con `transform: translateX(-100%)`, `-200%` e così via, e la `transition` CSS rende lo spostamento fluido. Ogni slide è un link `<a>`: cliccarla porta alla sezione che rappresenta (Chitarre o Design). La didascalia è un paragrafo con `position: absolute` ancorato in basso dentro la slide (che è il suo riferimento grazie a `position: relative`), su un velo scuro semitrasparente.
+
+Il JavaScript ha introdotto pezzi nuovi. `setInterval(funzione, ms)` esegue una funzione a ripetizione — è il motore dello scorrimento automatico ogni 4 secondi — e `clearInterval` lo ferma: per cortesia il carosello si mette in pausa quando il mouse ci sta sopra. L'operatore modulo `%` (resto della divisione) fa girare in tondo l'indice: dopo l'ultima slide si torna alla prima. I template literal (`` `translateX(-${i * 100}%)` ``) incorporano valori nelle stringhe. I puntini di navigazione non sono scritti nell'HTML: li genera il JS, uno per slide trovata, così aggiungere una slide non richiede di toccare altro.
+
+La lezione più importante è però il guardiano: `script.js` è condiviso da tutte le pagine ma il carosello esiste solo in home, quindi tutto il blocco è dentro `if (carosello) { ... }`. Senza, sulle altre pagine il codice cercherebbe elementi inesistenti e l'errore bloccherebbe anche menu e lightbox. Regola generale per codice condiviso: prima di usare un elemento, verificare che esista.
+
+### Cosa abbiamo costruito
+
+La home ristrutturata in entrambe le lingue: sotto la testata, la "vetrinetta" — carosello a scorrimento automatico con sei foto tratte dalle gallerie Chitarre e Design, ognuna cliccabile verso la propria sezione, con didascalia e puntini di navigazione — e sotto, il riassunto in un paragrafo della biografia con link alla versione completa.
+
+Aggiunte in seconda battuta le frecce laterali semitrasparenti per lo scorrimento manuale: anche loro generate dal JavaScript (l'HTML resta identico nelle due lingue), posizionate con `position: absolute` rispetto al carosello e centrate verticalmente con `calc()`, che fa aritmetica tra unità diverse (percentuali e rem). I caratteri ‹ › sono inseriti come entità HTML (`&#8249;`, `&#8250;`).
+
+Terzo scontro con la cache: il carosello "non scorreva" perché il browser serviva il CSS vecchio (il JavaScript nuovo creava i puntini, ma senza le regole flex le slide restavano impilate). Stavolta, anziché sperare nello svuotamento manuale, abbiamo applicato il cache busting per davvero: i collegamenti sono diventati `style.css?v=10` e `script.js?v=10`. Per il browser un URL diverso è un file diverso, quindi lo riscarica per forza. D'ora in poi, a ogni modifica di CSS o JS basterà incrementare il numero di versione.
+
+### Caccia al bug: un caso di scuola
+
+Risolta la cache, il carosello ancora non scorreva. La caccia è stata metodica e merita il verbale. Primo test, bypassare il JavaScript: dalla console del browser abbiamo applicato a mano `style.transform = 'translateX(-100%)'` al binario — la slide si è mossa, quindi CSS e geometria erano innocenti. Secondo test, leggere la console: `ReferenceError: Can't find variable: slides` dentro `vaiA`. La funzione non trovava più le variabili dichiarate nel suo stesso blocco.
+
+Il colpevole: la prima versione dichiarava le funzioni dentro un blocco `if (carosello) { ... }`. Le dichiarazioni di funzione dentro i blocchi hanno semantiche storicamente ambigue — il retaggio di compatibilità noto come "Annex B" delle specifiche ECMAScript — e su Safari la funzione perdeva il collegamento con le variabili `const`/`let` del blocco, mentre Chrome perdonava. La cura, che è anche una regola d'oro di stile: le funzioni si definiscono dentro altre funzioni, mai dentro gli `if`. Il carosello ora vive in una funzione `avviaCarosello()` che sulle pagine senza carosello esce subito con un return anticipato (guard clause) — stesso effetto del guardiano, semantica pulita ovunque.
+
+Le morali: la console è il confessionale del browser, e uno stack trace (file:riga) porta dritti al punto; il debugging efficace divide il problema a metà a ogni test (prima il rendering, poi gli eventi); e "funziona su Chrome" non significa "funziona". Già che c'eravamo: l'errore innocuo `favicon.ico` in console ricorda che al sito manca ancora l'icona della linguetta del browser — nella lista dei ritocchi futuri.
+
 ### Cose rimaste da fare
 
-Attivare il form: registrarsi su formspree.io con christian_tracchi@yahoo.it e sostituire IL_TUO_ID nelle due pagine contatti. Inserire indirizzo e telefono veri del laboratorio. Sostituire le foto segnaposto e i pezzi di esempio con i lavori veri (cartella img/, JPEG compressi). Quando il sito è maturo: comprare il dominio e collegarlo a Netlify. Miglioramenti futuri possibili: meta description e favicon (SEO di base), pagine dettaglio individuali per ogni pezzo, eventuale migrazione a un generatore statico se la manutenzione doppia lingua diventa pesante.
+Inserire indirizzo e telefono veri del laboratorio. Sostituire le foto segnaposto e i pezzi di esempio con i lavori veri (cartella img/, JPEG compressi). Quando il sito è maturo: comprare il dominio e collegarlo a Netlify. Miglioramenti futuri possibili: meta description e favicon (SEO di base), pagine dettaglio individuali per ogni pezzo, eventuale migrazione a un generatore statico se la manutenzione doppia lingua diventa pesante.
